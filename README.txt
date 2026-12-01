@@ -1,0 +1,1 @@
+Upload index.html, manifest.webmanifest, sw.js and both PNG icons to the same HTTPS directory (e.g. GitHub Pages). Open the HTTPS URL in Chrome or Safari. Install via button or browser menu. Open once online and wait for service worker installation before testing airplane mode. No clinical validation implied. Original calculator scripts preserved. Do not upload patient data.
