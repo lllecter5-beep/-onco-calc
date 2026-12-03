@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#102C46">
-<title>ONCO CALC V2.0 (Experimental) | Oncology &amp; Hematology Nursing Calculators</title>
+<title>ONCO CALC V2.2.1 (Experimental) | Oncology &amp; Hematology Nursing Calculators</title>
 <style>
 :root{
   --navy:#102C46;--blue:#245B82;--teal:#218A91;--soft:#EAF2F8;--white:#FFFFFF;--bg:#F4F7FA;
@@ -446,7 +446,7 @@ html[data-theme="dark"] table.res tr.hl td{color:#D6EAFB}
 #sd-advanced{margin-top:12px}
 #view-dose .field .msg:empty{display:none}
 
-/* ===== V2.0 Rituximab Worksheet Library ===== */
+/* ===== V2.2.1 Rituximab Worksheet Library ===== */
 .ws-exp{display:flex;gap:10px;align-items:flex-start;background:var(--danger-bg);color:var(--danger-ink);border:1px solid var(--danger-line);border-radius:12px;padding:10px 12px;font-size:13px;margin:10px 0}
 .ws-exp svg.i{flex:none;width:20px;height:20px;margin-top:1px}
 .ws-pick{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -531,7 +531,7 @@ html[data-theme="dark"] table.res tr.hl td{color:#D6EAFB}
 @page wsOrig{size:A4 portrait;margin:0}
 #ws-printout.orig img{display:block;width:210mm;height:296mm;object-fit:contain;page-break-after:always;break-after:page}
 #ws-printout.orig img:last-child{page-break-after:auto;break-after:auto}
-</style>
+#view-workflow label{display:block;margin:10px 0;color:var(--ink-2)}#view-workflow input:not([type=checkbox]){display:block;width:100%;padding:10px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;margin:5px 0}#view-workflow .card{margin-bottom:12px}#view-workflow details{padding:10px 0;border-bottom:1px solid var(--line)}#view-workflow .btn{margin:5px 4px 5px 0} </style>
 <style>#view-dose .quick-three{grid-template-columns:repeat(3,minmax(0,1fr))}#view-dose [hidden]{display:none!important}</style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./IMG_20261201_205606_441.jpg"><meta name="apple-mobile-web-app-capable" content="yes"><style>#installApp{font:700 12px system-ui;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);cursor:pointer}#installApp[hidden]{display:none!important}</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -575,7 +575,7 @@ html[data-theme="dark"] table.res tr.hl td{color:#D6EAFB}
     <button class="icon-btn" id="backBtn" type="button" aria-label="Back" hidden><svg class="i"><use href="#i-back"/></svg></button>
     <a class="brand" href="#home" aria-label="ONCO CALC home">
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>
-      <span>ONCO CALC<small>V2.0 · EXPERIMENTAL</small></span>
+      <span>ONCO CALC<small>V2.2.1 · EXPERIMENTAL</small></span>
     </a>
     <span class="spacer"></span>
     <nav class="top-links" aria-label="Quick navigation (desktop)">
@@ -588,6 +588,10 @@ html[data-theme="dark"] table.res tr.hl td{color:#D6EAFB}
 <main class="wrap">
 
 <!-- ===================== ONCO CALC HOME ===================== -->
+<div class="view" id="view-workflow" data-view="workflow"><section class="card"><a href="#home">← Home</a><h2>Clinical Workflow</h2><p class="note">Experimental planning tools only. Verify all inputs against approved orders. No patient identifiers.</p></section>
+<section class="card"><h3>Chemo Order Reminder</h3><label>Daily cut-off <input id="wf-cut" type="time"></label><label><input id="wf-enable" type="checkbox"> Enable</label> <label><input id="wf-sound" type="checkbox"> Sound</label><button class="btn" id="wf-save">Save reminder / test sound</button><button class="btn" id="wf-done">Dismiss for today</button><p id="wf-status" role="status"></p><p class="note">Alerts 120, 60, 30 and 15 minutes before cut-off, while this page is running. Background or closed tabs may miss alerts. Set the actual local cut-off.</p></section>
+<section class="card"><h3>Infusion Time Planner</h3><label>Start <input id="wf-start" type="time"></label><div id="wf-steps"></div><button class="btn" id="wf-add">+ Stage</button><button class="btn primary" id="wf-plan">Calculate timeline</button><div id="wf-timeline" aria-live="polite"></div></section>
+<div id="wf-tools"></div><section class="card"><h3>Oncology Emergencies</h3><p>Recognition prompts only — follow local emergency pathways and escalate promptly.</p><details><summary>CRS</summary>Fever, hypotension, hypoxia after immune effector therapy. Assess urgently; consider infection and activate local CRS pathway.</details><details><summary>TLS</summary>Electrolyte abnormalities, acute kidney injury, arrhythmia or seizures. Urgent assessment and laboratory review.</details><details><summary>Febrile neutropenia</summary>Fever or suspected infection in a neutropenic patient requires urgent assessment and local sepsis pathway.</details><details><summary>Extravasation</summary>Suspected leakage, pain, swelling or altered infusion site: stop infusion and follow agent-specific institutional protocol.</details></section></div>
 <div class="view active" id="view-home" data-view="home">
   <section class="oc-hero" aria-labelledby="oc-h1">
     <div class="oc-mark" aria-hidden="true"><svg class="i"><use href="#i-calc"/></svg></div>
@@ -599,7 +603,7 @@ html[data-theme="dark"] table.res tr.hl td{color:#D6EAFB}
     <a class="tool-main alt" href="#calc"><span class="ic"><svg class="i"><use href="#i-moa"/></svg></span><span><b>RITUXIMAB INFUSION</b><small>Rate · VTBI · Duration</small></span><svg class="i chev"><use href="#i-chev"/></svg></a>
   </div>
 
-  <div class="search">
+<div class="group"><div class="group-h"><h2>Clinical Workflow</h2><small>NEW</small></div><div class="cards oc-cards"><a href="#workflow" data-k="workflow reminder hydration infusion calendar electrolyte lab emergency"><span class="ic"><svg class="i"><use href="#i-flow"/></svg></span><span><small>14–21</small><b>Clinical Workflow Tools</b></span></a></div></div>  <div class="search">
     <svg class="i"><use href="#i-search"/></svg>
     <input id="ocSearch" type="search" placeholder="Search calculators (e.g. AUC, creatinine, VTBI)" autocomplete="off" aria-label="Search calculators">
   </div>
@@ -639,9 +643,9 @@ html[data-theme="dark"] table.res tr.hl td{color:#D6EAFB}
 <div class="sec-head"><span class="ic"><svg class="i"><use href="#i-dose"></use></svg></span><div><div class="eyebrow">01 · Smart chemotherapy dose</div><h2 id="sd-title">Quick Dose Calculator</h2><p class="lede">Choose a method, enter the prescribed dose and confirm any reduction.</p></div></div>
 <div class="lab">1 · Calculation method</div>
 <div aria-label="Calculation method" class="seg quick-three" id="sd-method" role="group">
-<button aria-pressed="false" data-v="bsa" type="button"><b>BSA</b><small>mg/m²</small></button>
-<button aria-pressed="false" data-v="wt" type="button"><b>Weight</b><small>mg/kg</small></button>
-<button aria-pressed="false" data-v="fixed" type="button"><b>Fixed</b><small>mg</small></button>
+<button aria-pressed="false" data-v="bsa" type="button"><b>BSA</b><small>mg or mcg/m²</small></button>
+<button aria-pressed="false" data-v="wt" type="button"><b>Weight</b><small>mg or mcg/kg</small></button>
+<button aria-pressed="false" data-v="fixed" type="button"><b>Fixed</b><small>mg or mcg</small></button>
 <button aria-pressed="false" data-v="auc" hidden="" type="button"><b>Carboplatin</b><small>AUC</small></button>
 </div>
 <div class="mpanel" data-m="bsa" hidden="">
@@ -658,7 +662,7 @@ html[data-theme="dark"] table.res tr.hl td{color:#D6EAFB}
 <div class="field full" id="f-sd-bsa"><label for="sd-bsa">Independently verified BSA</label><div class="inp"><input id="sd-bsa" inputmode="decimal" placeholder="e.g. 1.47" step="any" type="number"/><span>m²</span></div><div class="msg" id="m-sd-bsa"></div></div>
 </div>
 <p class="note" hidden="" id="sd-bsa-origin"></p><div class="metric" hidden="" id="sd-live-bsa"><div class="k">BSA</div><div class="v num" id="sd-live-bsa-value"></div></div>
-<div class="fields"><div class="field full" id="f-sd-mgm2"><label for="sd-mgm2">Prescribed protocol dose</label><div class="inp"><input id="sd-mgm2" inputmode="decimal" placeholder="mg/m²" step="any" type="number"/><span>mg/m²</span></div><div class="msg" id="m-sd-mgm2"></div></div></div>
+<div class="fields"><div class="field full" id="f-sd-mgm2"><label for="sd-mgm2">Prescribed protocol dose</label><div class="inp"><input id="sd-mgm2" inputmode="decimal" placeholder="Dose" step="any" type="number"/><select aria-label="Dose unit" id="sd-mgm2-unit" style="width:auto;max-width:45%;font-size:14px"><option value="mg">mg/m²</option><option value="mcg">mcg/m²</option></select></div><div class="msg" id="m-sd-mgm2"></div></div></div>
 </div>
 <div class="mpanel" data-m="wt" hidden="">
 <div class="lab" hidden="">Weight type (protocol-specified — not chosen by this app)</div>
@@ -670,12 +674,12 @@ html[data-theme="dark"] table.res tr.hl td{color:#D6EAFB}
 </div>
 <div class="fields two">
 <div class="field" id="f-sd-dw"><label for="sd-dw">Prescribed dosing weight</label><div class="inp"><input id="sd-dw" inputmode="decimal" placeholder="kg" step="any" type="number"/><span>kg</span></div><div class="msg" id="m-sd-dw"></div></div>
-<div class="field" id="f-sd-mgkg"><label for="sd-mgkg">Protocol dose</label><div class="inp"><input id="sd-mgkg" inputmode="decimal" placeholder="mg/kg" step="any" type="number"/><span>mg/kg</span></div><div class="msg" id="m-sd-mgkg"></div></div>
+<div class="field" id="f-sd-mgkg"><label for="sd-mgkg">Protocol dose</label><div class="inp"><input id="sd-mgkg" inputmode="decimal" placeholder="Dose" step="any" type="number"/><select aria-label="Dose unit" id="sd-mgkg-unit" style="width:auto;max-width:45%;font-size:14px"><option value="mg">mg/kg</option><option value="mcg">mcg/kg</option></select></div><div class="msg" id="m-sd-mgkg"></div></div>
 </div>
 
 <p class="note">Use the dosing weight specified in the order or protocol.</p></div>
 <div class="mpanel" data-m="fixed" hidden="">
-<div class="fields"><div class="field full" id="f-sd-fixed"><label for="sd-fixed">Original prescribed dose</label><div class="inp"><input id="sd-fixed" inputmode="decimal" placeholder="mg" step="any" type="number"/><span>mg</span></div><div class="msg" id="m-sd-fixed"></div></div></div>
+<div class="fields"><div class="field full" id="f-sd-fixed"><label for="sd-fixed">Original prescribed dose</label><div class="inp"><input id="sd-fixed" inputmode="decimal" placeholder="Dose" step="any" type="number"/><select aria-label="Dose unit" id="sd-fixed-unit" style="width:auto;max-width:45%;font-size:14px"><option value="mg">mg</option><option value="mcg">mcg</option></select></div><div class="msg" id="m-sd-fixed"></div></div></div>
 </div>
 <div class="mpanel" data-m="auc" hidden="">
 <div class="fields two">
@@ -707,14 +711,14 @@ html[data-theme="dark"] table.res tr.hl td{color:#D6EAFB}
 <details class="more" hidden="" id="sd-advanced"><summary>Advanced options · dose cap / pharmacy comparison</summary><div class="body"><div class="lab">Optional prescribed maximum dose</div>
 <label class="tog"><input id="sd-capon" type="checkbox"/> Apply a prescribed maximum dose (cap)</label>
 <div hidden="" id="sd-capwrap">
-<div class="fields"><div class="field full" id="f-sd-cap"><label for="sd-cap">Prescribed maximum dose</label><div class="inp"><input id="sd-cap" inputmode="decimal" placeholder="mg" step="any" type="number"/><span>mg</span></div><div class="msg" id="m-sd-cap"></div></div></div>
+<div class="fields"><div class="field full" id="f-sd-cap"><label for="sd-cap">Prescribed maximum dose</label><div class="inp"><input id="sd-cap" inputmode="decimal" placeholder="Dose" step="any" type="number"/><select aria-label="Dose unit" id="sd-cap-unit" style="width:auto;max-width:45%;font-size:14px"><option value="mg">mg</option><option value="mcg">mcg</option></select></div><div class="msg" id="m-sd-cap"></div></div></div>
 <div aria-label="Cap timing" class="seg two" id="sd-capwhen" role="group">
 <button aria-pressed="false" data-v="before" type="button"><b>Cap BEFORE</b><small>modification</small></button>
 <button aria-pressed="false" data-v="after" type="button"><b>Cap AFTER</b><small>modification</small></button>
 </div>
 </div>
 <div class="lab">4 · Optional ordered / pharmacy-confirmed dose</div>
-<div class="fields"><div class="field full" id="f-sd-ord"><label for="sd-ord">Ordered or pharmacy-confirmed dose (for comparison)</label><div class="inp"><input id="sd-ord" inputmode="decimal" placeholder="mg" step="any" type="number"/><span>mg</span></div><div class="msg" id="m-sd-ord"></div></div></div>
+<div class="fields"><div class="field full" id="f-sd-ord"><label for="sd-ord">Ordered or pharmacy-confirmed dose (for comparison)</label><div class="inp"><input id="sd-ord" inputmode="decimal" placeholder="Dose" step="any" type="number"/><select aria-label="Dose unit" id="sd-ord-unit" style="width:auto;max-width:45%;font-size:14px"><option value="mg">mg</option><option value="mcg">mcg</option></select></div><div class="msg" id="m-sd-ord"></div></div></div>
 </div></details>
 </div>
 <div aria-live="polite" class="status" id="sd-status" role="status"></div>
@@ -1564,13 +1568,13 @@ html[data-theme="dark"] table.res tr.hl td{color:#D6EAFB}
       <li id="ref-16"><i>Journal of the Advanced Practitioner in Oncology</i>. (2021). Table 8: CTCAE grading for infusion-related reactions, cytokine release syndrome, and anaphylaxis [Adapted from National Institutes of Health, 2017]. <i>12</i>(8), 810–832. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8631343/table/T8" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC8631343/table/T8</a><span class="used">CTCAE v5.0 infusion-related reaction grades 1–4.</span><span class="lim">Limitation: secondary source; article authors and title not captured; primary NCI document not opened.</span></li>
     </ol>
   </section>
-  <footer>ONCO CALC V2.0 (experimental) · Rituximab module (V13 content preserved) · Educational reference and calculation aid · Not hospital-approved · No patient data stored or transmitted</footer>
+  <footer>ONCO CALC V2.2.1 (experimental) · Rituximab module (V13 content preserved) · Educational reference and calculation aid · Not hospital-approved · No patient data stored or transmitted</footer>
 </div>
 
-<!-- ===================== 13 RITUXIMAB WORKSHEET LIBRARY (V2.0 EXPERIMENTAL) ===================== -->
+<!-- ===================== 13 RITUXIMAB WORKSHEET LIBRARY (V2.2.1 EXPERIMENTAL) ===================== -->
 <div class="view" id="view-ws" data-view="ws">
   <section class="card" aria-labelledby="ws-title">
-    <div class="sec-head"><span class="ic"><svg class="i"><use href="#i-flow"/></svg></span><div><div class="eyebrow">13 · Rituximab · V2.0 experimental</div><h2 id="ws-title">Rituximab Worksheet Library</h2><p class="lede">Four printable infusion worksheets. Each one carries its own reference titration parameters. Adult and pediatric schedules are never interchanged.</p></div></div>
+    <div class="sec-head"><span class="ic"><svg class="i"><use href="#i-flow"/></svg></span><div><div class="eyebrow">13 · Rituximab · V2.2.1 experimental</div><h2 id="ws-title">Rituximab Worksheet Library</h2><p class="lede">Four printable infusion worksheets. Each one carries its own reference titration parameters. Adult and pediatric schedules are never interchanged.</p></div></div>
     <div class="ws-exp" role="note"><svg class="i"><use href="#i-alert"/></svg><span><b>EXPERIMENTAL MODULE · NOT CLINICALLY VALIDATED.</b> Not an approved order set or clinical document. The worksheet values are a structural reference, not proof of approval. A numerical match is not clinical approval.</span></div>
     <div class="lab" id="ws-pick-lab">Select worksheet</div>
     <div class="seg ws-pick" role="group" aria-labelledby="ws-pick-lab" id="ws-pick">
@@ -1779,7 +1783,7 @@ if (typeof module !== 'undefined') module.exports = RTX;
   }
 
   /* ---------- Router (views keep their values: nothing is re-created) ---------- */
-  var NAVMAP = {home:'home', gref:'gref', dose:'dose', bsacalc:'dose', mod:'dose', verify:'dose', carbo:'dose', cum:'dose', wt:'dose', renal:'dose', vol:'dose', inf:'inf', rtx:'rtx', ws:'rtx', bsa:'rtx', calc:'rtx', quick:'rtx', ref:'rtx'};
+  var NAVMAP = {workflow:'home',home:'home', gref:'gref', dose:'dose', bsacalc:'dose', mod:'dose', verify:'dose', carbo:'dose', cum:'dose', wt:'dose', renal:'dose', vol:'dose', inf:'inf', rtx:'rtx', ws:'rtx', bsa:'rtx', calc:'rtx', quick:'rtx', ref:'rtx'};
   var ROUTES = NAVMAP;
   function showView(name){
     document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('active', v.dataset.view === name); });
@@ -2130,6 +2134,15 @@ if (typeof module !== 'undefined') module.exports = OC;
 
   /* ================= 01 SMART DOSE ================= */
   var SD = {};
+  function sdUnit(id){ return $(id+'-unit').value === 'mcg' ? 'mcg' : 'mg'; }
+  function sdRead(id, lim, optional){
+    var micro = sdUnit(id) === 'mcg';
+    var r = read(id, micro ? Object.assign({}, lim, {max:lim.max*1000}) : lim, optional);
+    if(r.ok && micro) r.value /= 1000;
+    return r;
+  }
+  function sdNum(n){ return Number(n.toPrecision(12)).toString(); }
+  function sdBoth(n){ return sdNum(n)+' mg / '+sdNum(n*1000)+' mcg'; }
   function sdUpdate(){
     var meth = sel['sd-method'];
     $('sd-preview').hidden = true; $('sd-live-bsa').hidden = true;
@@ -2150,64 +2163,64 @@ if (typeof module !== 'undefined') module.exports = OC;
       if (!src) missing.push('BSA source');
       else if (src === 'calc'){
         var h = read('sd-h', LIM.h), w = read('sd-w', LIM.w);
-        if (need(h, 'height') & need(w, 'weight')){ bsa = OC.bsaMosteller(h.value, w.value); origSteps.push(['BSA (Mosteller)', ['√[(' + f(h.value) + ' cm × ' + f(w.value) + ' kg) ÷ 3600] = ' + f(bsa, 6) + ' m² (displayed ' + f(bsa, 3) + ')']]); }
+        if (need(h, 'height') & need(w, 'weight')){ bsa = OC.bsaMosteller(h.value, w.value); origSteps.push(['BSA (Mosteller)', ['√[(' + sdNum(h.value) + ' cm × ' + sdNum(w.value) + ' kg) ÷ 3600] = ' + f(bsa, 6) + ' m² (displayed ' + f(bsa, 3) + ')']]); }
       } else {
         var b = read('sd-bsa', LIM.bsa);
         if (need(b, 'verified BSA')){ bsa = b.value; origSteps.push(['BSA (independently verified)', [f(bsa, 6) + ' m²']]); }
       }
       if (bsa !== null && Number.isFinite(bsa)) { $('sd-live-bsa-value').textContent = f(bsa, 4) + ' m²'; $('sd-live-bsa').hidden = false; }
-      var mg = read('sd-mgm2', LIM.perm);
-      if (need(mg, 'protocol dose (mg/m²)') && bsa !== null){ orig = bsa * mg.value; origSteps.push(['Original calculated dose = BSA × protocol dose', [f(bsa, 6) + ' × ' + f(mg.value) + ' = ' + f(orig) + ' mg']]); origRows.push(['BSA', f(bsa, 4) + ' m²'], ['Protocol dose', f(mg.value) + ' mg/m²']); }
+      var mg = sdRead('sd-mgm2', LIM.perm);
+      if (need(mg, 'protocol dose (mg/m²)') && bsa !== null){ orig = bsa * mg.value; origSteps.push(['Original calculated dose = BSA × protocol dose', [f(bsa, 6) + ' × ' + sdNum(mg.value) + ' = ' + sdBoth(orig)]]); origRows.push(['BSA', f(bsa, 4) + ' m²'], ['Protocol dose', sdNum(mg.value) + ' mg/m²']); }
     } else if (meth === 'wt'){
       var wt = 'Protocol-specified dosing weight (entered manually)';
-      var dw = read('sd-dw', LIM.w), mk = read('sd-mgkg', LIM.perm);
-      if (need(dw, 'dosing weight') & need(mk, 'protocol dose (mg/kg)') && wt){ orig = dw.value * mk.value; origSteps.push(['Original calculated dose = dosing weight × protocol dose', [f(dw.value) + ' kg (' + wt + ') × ' + f(mk.value) + ' mg/kg = ' + f(orig) + ' mg']]); origRows.push(['Dosing weight', f(dw.value) + ' kg · ' + wt], ['Protocol dose', f(mk.value) + ' mg/kg']); }
+      var dw = read('sd-dw', LIM.w), mk = sdRead('sd-mgkg', LIM.perm);
+      if (need(dw, 'dosing weight') & need(mk, 'protocol dose (mg/kg)') && wt){ orig = dw.value * mk.value; origSteps.push(['Original calculated dose = dosing weight × protocol dose', [sdNum(dw.value) + ' kg (' + wt + ') × ' + sdNum(mk.value) + ' mg/kg = ' + sdBoth(orig)]]); origRows.push(['Dosing weight', sdNum(dw.value) + ' kg · ' + wt], ['Protocol dose', sdNum(mk.value) + ' mg/kg']); }
     } else if (meth === 'fixed'){
-      var fx = read('sd-fixed', LIM.dose);
-      if (need(fx, 'original dose')){ orig = fx.value; origSteps.push(['Original prescribed dose', [f(orig) + ' mg']]); }
+      var fx = sdRead('sd-fixed', LIM.dose);
+      if (need(fx, 'original dose')){ orig = fx.value; origSteps.push(['Original prescribed dose', [sdBoth(orig)]]); }
     } else if (meth === 'auc'){
       var gs = sel['sd-gfrsrc']; if (!gs) missing.push('renal function source');
       var au = read('sd-auc', LIM.auc), gf = read('sd-gfr', LIM.gfr);
-      if (need(au, 'target AUC') & need(gf, 'verified GFR') && gs){ orig = OC.calvert(au.value, gf.value); origSteps.push(['Calvert: dose = target AUC × (GFR + 25)', [f(au.value) + ' × (' + f(gf.value) + ' + 25) = ' + f(au.value) + ' × ' + f(gf.value + 25) + ' = ' + f(orig) + ' mg'], 'Renal value used: ' + gs + '. No GFR ceiling is applied automatically.']); origRows.push(['Target AUC', f(au.value)], ['GFR', f(gf.value) + ' mL/min · ' + gs]); }
+      if (need(au, 'target AUC') & need(gf, 'verified GFR') && gs){ orig = OC.calvert(au.value, gf.value); origSteps.push(['Calvert: dose = target AUC × (GFR + 25)', [sdNum(au.value) + ' × (' + sdNum(gf.value) + ' + 25) = ' + sdNum(au.value) + ' × ' + sdNum(gf.value + 25) + ' = ' + sdBoth(orig)], 'Renal value used: ' + gs + '. No GFR ceiling is applied automatically.']); origRows.push(['Target AUC', sdNum(au.value)], ['GFR', sdNum(gf.value) + ' mL/min · ' + gs]); }
     }
-    if (!invalid && orig !== null && Number.isFinite(orig)) { $('sd-preview-value').textContent = f(orig) + ' mg'; $('sd-preview').hidden = false; }
+    if (!invalid && orig !== null && Number.isFinite(orig)) { $('sd-preview-value').textContent = sdBoth(orig); $('sd-preview').hidden = false; }
     if (!type) missing.push('modification type');
     var pct = null;
     if (type && type !== 'full'){ var p = readPct('sd-pct', type); if (need(p, 'prescribed percentage')) pct = p.value; $('sd-pctmeaning').textContent = p.ok ? pctMeaning(type, p.value) : (type === 'reduce' ? 'Reduction must be 0–100%.' : ''); }
     var cap = null;
     if ($('sd-capon').checked){
-      var c = read('sd-cap', LIM.dose), cw = sel['sd-capwhen'];
+      var c = sdRead('sd-cap', LIM.dose), cw = sel['sd-capwhen'];
       if (need(c, 'maximum dose') && cw) cap = {mg:c.value, when:cw}; else if (!cw) missing.push('cap timing (before/after)');
     }
-    var ord = read('sd-ord', LIM.dose, true); if (ord.bad) invalid = true;
+    var ord = sdRead('sd-ord', LIM.dose, true); if (ord.bad) invalid = true;
     if (invalid){ status('sd-status', 'danger', '<b>Check highlighted entries.</b> No result is shown for invalid input.'); return; }
     if (missing.length || orig === null){ status('sd-status', 'info', '<b>Waiting for:</b> ' + (missing.length ? missing.join(', ') : 'required inputs') + '.'); return; }
     status('sd-status', '', '');
 
     var r = OC.smartDose(orig, type, type === 'full' ? 100 : pct, cap);
     var R = [['Calculation method', {bsa:'BSA-based', wt:'Weight-based', fixed:'Fixed dose', auc:'Carboplatin AUC (Calvert)'}[meth]]].concat(origRows);
-    R.push(['Original calculated dose', f(orig) + ' mg', 'hl']);
-    if (r.capBefore) R.push(['Cap applied BEFORE modification', f(cap.mg) + ' mg (original exceeded cap)']);
+    R.push(['Original calculated dose', sdBoth(orig), 'hl']);
+    if (r.capBefore) R.push(['Cap applied BEFORE modification', sdNum(cap.mg) + ' mg (original exceeded cap)']);
     R.push(['Prescribed modification', type === 'full' ? 'Full dose (100%)' : pctMeaning(type, pct)]);
-    R.push(['Amount ' + (r.mod.delta < 0 ? 'reduced' : (r.mod.delta > 0 ? 'increased' : 'changed')), f(Math.abs(r.mod.delta)) + ' mg']);
-    R.push(['Adjusted dose', f(r.mod.adjusted) + ' mg']);
-    if (cap) R.push(['Prescribed maximum dose', f(cap.mg) + ' mg · applied ' + cap.when + ' modification' + (r.capBefore || r.capAfter ? ' (cap reached)' : ' (not reached)')]);
-    R.push(['Final mathematical result', f(r.final) + ' mg', 'hl']);
+    R.push(['Amount ' + (r.mod.delta < 0 ? 'reduced' : (r.mod.delta > 0 ? 'increased' : 'changed')), sdBoth(Math.abs(r.mod.delta))]);
+    R.push(['Adjusted dose', sdBoth(r.mod.adjusted)]);
+    if (cap) R.push(['Prescribed maximum dose', sdNum(cap.mg) + ' mg · applied ' + cap.when + ' modification' + (r.capBefore || r.capAfter ? ' (cap reached)' : ' (not reached)')]);
+    R.push(['Final mathematical result', sdBoth(r.final), 'hl']);
     var S = origSteps.slice();
-    if (r.capBefore) S.push(['Cap before modification', ['min(' + f(orig) + ', ' + f(cap.mg) + ') = ' + f(r.base) + ' mg']]);
-    if (type === 'full') S.push(['Modification', ['Full dose: ' + f(r.base) + ' × 100% = ' + f(r.mod.adjusted) + ' mg']]);
-    else if (type === 'reduce') S.push(['Reduction', ['Adjusted = ' + f(r.base) + ' × (1 − ' + f(pct) + '/100) = ' + f(r.base) + ' × ' + f(1 - pct / 100, 6) + ' = ' + f(r.mod.adjusted) + ' mg', 'Reduction amount = ' + f(r.base) + ' × ' + f(pct) + '/100 = ' + f(-r.mod.delta) + ' mg']]);
-    else if (type === 'increase') S.push(['Increase', ['Adjusted = ' + f(r.base) + ' × (1 + ' + f(pct) + '/100) = ' + f(r.mod.adjusted) + ' mg', 'Increase amount = ' + f(r.mod.delta) + ' mg']]);
-    else S.push(['Specified percentage', ['Adjusted = ' + f(r.base) + ' × ' + f(pct) + '/100 = ' + f(r.mod.adjusted) + ' mg']]);
-    if (cap && cap.when === 'after') S.push(['Cap after modification', ['min(' + f(r.mod.adjusted) + ', ' + f(cap.mg) + ') = ' + f(r.final) + ' mg']]);
-    S.push(['Final', [f(r.final) + ' mg'], 'Applied once to the original calculated dose; not cumulative. No rounding.' + zeroNote(r.final)]);
+    if (r.capBefore) S.push(['Cap before modification', ['min(' + sdNum(orig) + ', ' + sdNum(cap.mg) + ') = ' + sdNum(r.base) + ' mg']]);
+    if (type === 'full') S.push(['Modification', ['Full dose: ' + sdNum(r.base) + ' × 100% = ' + sdBoth(r.mod.adjusted)]]);
+    else if (type === 'reduce') S.push(['Reduction', ['Adjusted = ' + sdNum(r.base) + ' × (1 − ' + sdNum(pct) + '/100) = ' + sdNum(r.base) + ' × ' + f(1 - pct / 100, 6) + ' = ' + sdBoth(r.mod.adjusted), 'Reduction amount = ' + sdNum(r.base) + ' × ' + sdNum(pct) + '/100 = ' + sdNum(-r.mod.delta) + ' mg']]);
+    else if (type === 'increase') S.push(['Increase', ['Adjusted = ' + sdNum(r.base) + ' × (1 + ' + sdNum(pct) + '/100) = ' + sdBoth(r.mod.adjusted), 'Increase amount = ' + sdNum(r.mod.delta) + ' mg']]);
+    else S.push(['Specified percentage', ['Adjusted = ' + sdNum(r.base) + ' × ' + sdNum(pct) + '/100 = ' + sdBoth(r.mod.adjusted)]]);
+    if (cap && cap.when === 'after') S.push(['Cap after modification', ['min(' + sdNum(r.mod.adjusted) + ', ' + sdNum(cap.mg) + ') = ' + sdBoth(r.final)]]);
+    S.push(['Final', [sdBoth(r.final)], 'Applied once to the original calculated dose; not cumulative. No rounding.' + zeroNote(r.final)]);
     if (ord.ok){
       var cmp = OC.compare(r.final, ord.value);
-      R.push(['Ordered / pharmacy-confirmed dose', f(ord.value) + ' mg']);
-      if (r.final > 0) { R.push(['Difference (ordered − calculated)', (cmp.diff >= 0 ? '+' : '') + f(cmp.diff) + ' mg (' + (cmp.diff >= 0 ? '+' : '') + f(cmp.pctDiff, 2) + '%)']); S.push(['Comparison', ['(' + f(ord.value) + ' − ' + f(r.final) + ') ÷ ' + f(r.final) + ' × 100 = ' + f(cmp.pctDiff, 4) + '%'], 'No tolerance judgement is made.']); }
+      R.push(['Ordered / pharmacy-confirmed dose', sdBoth(ord.value)]);
+      if (r.final > 0) { R.push(['Difference (ordered − calculated)', (cmp.diff >= 0 ? '+' : '') + sdNum(cmp.diff) + ' mg (' + (cmp.diff >= 0 ? '+' : '') + f(cmp.pctDiff, 2) + '%)']); S.push(['Comparison', ['(' + sdNum(ord.value) + ' − ' + sdNum(r.final) + ') ÷ ' + sdNum(r.final) + ' × 100 = ' + f(cmp.pctDiff, 4) + '%'], 'No tolerance judgement is made.']); }
       else R.push(['Difference', 'Not calculable (calculated dose is 0)']);
     }
-    $('sd-final').textContent = f(r.final) + ' mg';
+    $('sd-final').textContent = sdBoth(r.final);
     $('sd-final').title = zeroNote(r.final);
     rows('sd-rows', R); steps('sd-bd', S);
     $('sd-results').hidden = false; setActions('dose', true);
@@ -2219,6 +2232,7 @@ if (typeof module !== 'undefined') module.exports = OC;
   bindSeg('sd-bsasrc', function(){ sdUpdate(); });
   bindSeg('sd-wtype', sdUpdate); bindSeg('sd-gfrsrc', sdUpdate); bindSeg('sd-modtype', sdUpdate); bindSeg('sd-capwhen', sdUpdate);
   bindPcts('sd-pcts', 'sd-pct', sdUpdate);
+  ['sd-mgm2','sd-mgkg','sd-fixed','sd-cap','sd-ord'].forEach(function(id){ var u=$(id+'-unit'), prior=u.value; function clearOnUnitChange(){ if (u.value !== prior){ prior=u.value; $(id).value=''; } } u.addEventListener('input',clearOnUnitChange); u.addEventListener('change',clearOnUnitChange); });
   onInputs('dose', sdUpdate);
   $('sd-bsa').addEventListener('input', function(){ $('sd-bsa-origin').hidden = true; });
 
@@ -2482,7 +2496,7 @@ if (typeof module !== 'undefined') module.exports = OC;
     root.querySelectorAll('.seg').forEach(function(g){ clearSeg(g.id); });
     root.querySelectorAll('details.bd').forEach(function(d){ d.open = false; });
     if (v === 'cum'){ $('cu-rows').innerHTML = ''; cuRow(); cuRow(); }
-    if (v === 'dose') $('sd-bsa-origin').hidden = true;
+    if (v === 'dose') { $('sd-bsa-origin').hidden = true; root.querySelectorAll('select[id$="-unit"]').forEach(function(x){x.value='mg';}); }
     UPD[v](); toast('Reset');
   }); });
 
@@ -2590,7 +2604,7 @@ var WS = (function(){
 })();
 /*WS-ENGINE-END*/
 
-/* ===== V2.0 Rituximab Worksheet Library UI (memory only: nothing is stored or transmitted) ===== */
+/* ===== V2.2.1 Rituximab Worksheet Library UI (memory only: nothing is stored or transmitted) ===== */
 (function(){
   'use strict';
   function $(id){ return document.getElementById(id); }
@@ -2654,7 +2668,6 @@ var WS = (function(){
     $('ws-mod').hidden = !d; return d;
   }
   $('ws-restore').addEventListener('click', function(){ loadParams(); $('ws-confirm').checked = false; markStale(); toast('Worksheet values restored · confirm again'); });
-  Object.keys(P).forEach(function(k){ $(P[k]).addEventListener('input', function(){ checkMod(); $('ws-confirm').checked = false; }); });
 
   /* ---------- calculate ---------- */
   function form(){
@@ -2673,8 +2686,25 @@ var WS = (function(){
     if (state.live){ calculate(true); return; }
     state.res = null; $('ws-out').hidden = true;
   }
-  root.addEventListener('input', function(e){ if (e.target.matches('#ws-wt,#ws-dose,#ws-vol,#ws-p-start,#ws-p-inc,#ws-p-iv,#ws-p-max,#ws-p-cap,.ws-row input')) markStale(); });
-  root.addEventListener('change', function(e){ if (e.target.id === 'ws-confirm' || e.target.matches('.ws-row input[type=checkbox]')) markStale(); });
+  var verificationFields = '#ws-wt,#ws-dose,#ws-vol,#ws-p-start,#ws-p-inc,#ws-p-iv,#ws-p-max,#ws-p-cap,#ws-ind,#ws-cyc,#ws-day,#ws-pname,#ws-pref,#ws-pver,#ws-route,#ws-bag';
+  function invalidateVerification(){
+    var wasConfirmed = $('ws-confirm').checked;
+    $('ws-confirm').checked = false;
+    state.res = null;
+    $('ws-out').hidden = true;
+    $('ws-printout').innerHTML = '';
+    checkMod();
+    markStale();
+    if (wasConfirmed && !state.live) status('warn', 'Inputs changed. Verify the updated worksheet before calculating.');
+  }
+  root.addEventListener('input', function(e){
+    if (e.target.matches(verificationFields)) invalidateVerification();
+    else if (e.target.matches('.ws-row input')) markStale();
+  });
+  root.addEventListener('change', function(e){
+    if (e.target.id === 'ws-confirm' || e.target.matches('.ws-row input[type=checkbox]')) markStale();
+    else if (e.target.matches(verificationFields) && $('ws-confirm').checked) invalidateVerification();
+  });
 
   function tableHTML(r){
     var h = '<thead><tr><th>Step</th><th>Time (min)</th><th>mg/hr</th><th>Pump rate mL/hr</th><th>VTBI (mL)</th><th>Cumulative (mL)</th><th>Remaining (mL)</th><th>Total duration</th></tr></thead><tbody>';
@@ -2717,7 +2747,7 @@ var WS = (function(){
   function buildPrint(blank){
     var s = S[state.sheet], r = blank ? null : state.res, d = new Date();
     var K = function(k, val, always){ return '<td class="k">' + k + '</td><td>' + line(blank && !always ? '' : val) + '</td>'; };
-    var h = '<div class="hd"><div><b>ONCO CALC · RITUXIMAB WORKSHEET</b><span class="ws">' + esc(s.pop.toUpperCase() + ' | ' + s.inf.toUpperCase() + ' INFUSION') + '</span></div><div class="r">V2.0 experimental<br>' + (blank ? 'Blank worksheet' : 'Printed ' + esc(d.toLocaleString())) + '</div></div>';
+    var h = '<div class="hd"><div><b>ONCO CALC · RITUXIMAB WORKSHEET</b><span class="ws">' + esc(s.pop.toUpperCase() + ' | ' + s.inf.toUpperCase() + ' INFUSION') + '</span></div><div class="r">V2.2.1 experimental<br>' + (blank ? 'Blank worksheet' : 'Printed ' + esc(d.toLocaleString())) + '</div></div>';
     h += '<div class="exp">EXPERIMENTAL TEMPLATE · NOT AN APPROVED ORDER SET OR CLINICAL DOCUMENT · NOT CLINICALLY VALIDATED</div>';
     h += '<div class="top"><div><h4 style="margin-top:0">1 · Treatment &amp; preparation</h4><table class="keep"><tbody>';
     h += '<tr>' + K('Indication / regimen', v('ws-ind')) + K('Population', esc(s.pop), 1) + '</tr>';
@@ -2755,7 +2785,7 @@ var WS = (function(){
     $('ws-printout').className = ''; $('ws-printout').innerHTML = h;
   }
   function doPrint(blank){
-    if (!blank) calculate(true);
+    if (!blank && !calculate(true).ok){ toast('Verify the current worksheet before printing a filled schedule.'); return; }
     buildPrint(blank);
     document.body.classList.add('print-ws');
     setTimeout(function(){ window.print(); }, 60);
@@ -2813,5 +2843,5 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent
 function guide(){const d=document.createElement('dialog');d.setAttribute('aria-label','Install ONCO CALC');d.style.cssText='max-width:360px;width:90%;border:1px solid #8099aa;border-radius:20px;padding:22px;background:#fff;color:#102c46;font:16px system-ui;box-shadow:0 12px 50px #0005';const steps=ios?[['↗','Open this link in Safari'],['↑','Tap Share (square with up arrow)'],['＋','Choose Add to Home Screen'],['✓','Enable Open as Web App if shown, then tap Add']]:[['⋮','Open the Chrome menu'],['＋','Tap Install app or Add to Home screen'],['✓','Confirm installation']];d.innerHTML='<h2 style="margin:0 0 8px">Install ONCO CALC</h2><p style="margin:0 0 16px">إضافة التطبيق إلى الشاشة الرئيسية</p>'+steps.map(([icon,t])=>'<div style="display:flex;align-items:center;gap:12px;margin:14px 0"><span aria-hidden="true" style="background:#e6f0f5;border-radius:12px;min-width:44px;text-align:center;padding:10px;font-size:23px">'+icon+'</span><span>'+t+'</span></div>').join('')+'<button style="width:100%;padding:12px;border:0;border-radius:10px;background:#102c46;color:white;font:inherit" autofocus>Done</button>';document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.addEventListener('close',()=>d.remove());d.showModal();}
 b.addEventListener('click',async()=>{if(standalone())return;if(promptEvent){const e=promptEvent;promptEvent=null;try{await e.prompt();await e.userChoice;}catch(err){guide();}}else if(location.protocol==='file:'){alert('Open the hosted HTTPS version to install this app.');}else{guide();}});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline setup failed',e));})();
-</script></body>
+</script><div id="wf-banner" hidden role="alert" style="position:fixed;top:0;left:0;right:0;z-index:9999;background:var(--warn-bg);color:var(--warn-ink);padding:12px;text-align:center" onclick="this.hidden=true"></div><script>(()=>{const $=id=>document.getElementById(id), val=id=>$(id).value, num=id=>val(id).trim()===''?NaN:Number(val(id)), fmt=n=>Number(n.toFixed(3)).toString();const store=(k,v)=>{try{localStorage.setItem('wf-'+k,v)}catch(e){}};const load=k=>{try{return localStorage.getItem('wf-'+k)||''}catch(e){return ''}};let fired=new Set(),day='';$('wf-cut').value=load('cut');$('wf-enable').checked=load('enable')==='true';$('wf-sound').checked=load('sound')==='true';let audio;function beep(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);g.gain.value=.08;o.frequency.value=660;o.start();o.stop(audio.currentTime+.3)}catch(e){}}function tick(){let d=new Date(),today=d.toDateString();if(day!==today){day=today;fired.clear()}let c=val('wf-cut');if(!$('wf-enable').checked||!c){$('wf-status').textContent='Reminder not configured';return}if(load('done')===today){$('wf-status').textContent='Dismissed for today';return}let [h,m]=c.split(':').map(Number),left=h*60+m-d.getHours()*60-d.getMinutes();$('wf-status').textContent=left<0?'Cut-off passed':left+' minutes until cut-off';if(left>=0&&left<=120){let threshold=[0,15,30,60,120].find(x=>left<=x);if(!fired.has(threshold)){fired.add(threshold);let b=$('wf-banner');b.hidden=false;b.textContent='Chemotherapy order cut-off: '+left+' min remaining. Review pending orders.';if($('wf-sound').checked)beep()}}} $('wf-save').onclick=()=>{['cut','enable','sound'].forEach(k=>store(k,k==='cut'?val('wf-cut'):$( 'wf-'+k).checked));fired.clear();if($('wf-sound').checked)beep();tick()};$('wf-done').onclick=()=>{store('done',new Date().toDateString());$('wf-banner').hidden=true;tick()};setInterval(tick,10000);tick();function stage(name){let r=document.createElement('div');r.className='field';let a=document.createElement('input');a.value=name;a.setAttribute('aria-label','Stage name');let b=document.createElement('input');b.type='number';b.min='0';b.placeholder='Minutes';b.setAttribute('aria-label','Stage duration in minutes');let x=document.createElement('button');x.textContent='Remove';x.className='btn';x.onclick=()=>r.remove();r.append(a,b,x);$('wf-steps').append(r)}['Pre-hydration','Premedication','Chemotherapy','Post-hydration'].forEach(stage);$('wf-add').onclick=()=>stage('Additional stage');$('wf-plan').onclick=()=>{let out=$('wf-timeline');out.replaceChildren();if(!val('wf-start')){out.textContent='Enter start time';return}let [h,m]=val('wf-start').split(':').map(Number),t=h*60+m;let rows=[...$('wf-steps').children].map(r=>[r.children[0].value,Number(r.children[1].value),r.children[1].value]);if(rows.some(r=>!r[2]||!Number.isFinite(r[1])||r[1]<0||r[1]>10080)){out.textContent='Enter valid minutes for each stage (0 if not applicable)';return}const time=x=>{x=Math.round(x);return String(Math.floor(x%1440/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')+(x>=1440?' (+ '+Math.floor(x/1440)+' day)':'')};rows.forEach(([n,d])=>{let p=document.createElement('p');p.textContent=n+': '+time(t)+' → '+time(t+d);out.append(p);t+=d})};const tools=[['Infusion Interruption',['Total volume (mL)','Delivered volume (mL)','Verified restart rate (mL/hr)'],a=>a[1]<=a[0]&&a[2]>0?fmt((a[0]-a[1])/a[2]*60)+' minutes remaining; '+fmt(a[0]-a[1])+' mL remaining':null],['Hydration Calculator',['Ordered volume (mL)','Ordered duration (hours)'],a=>a[1]>0?fmt(a[0]/a[1])+' mL/hr':null],['Electrolyte Concentration',['Ordered amount (mmol or mEq — use one unit)','Final volume (mL)'],a=>a[1]>0?fmt(a[0]/a[1])+' entered units/mL':null],['Lab Trend',['Previous value','Current value'],a=>fmt(a[1]-a[0])+' absolute change; '+(a[0]!==0?fmt((a[1]-a[0])/a[0]*100)+'% change':'percentage undefined at zero baseline')]];tools.forEach(([name,labels,calc],i)=>{let sec=document.createElement('section');sec.className='card';let h=document.createElement('h3');h.textContent=name;sec.append(h);let ins=labels.map(l=>{let label=document.createElement('label');label.textContent=l;let input=document.createElement('input');input.type='number';input.step='any';input.className='wf-input';label.append(input);sec.append(label);return input});let b=document.createElement('button');b.className='btn primary';b.textContent='Calculate';let out=document.createElement('p');out.setAttribute('aria-live','polite');b.onclick=()=>{let a=ins.map(x=>x.value===''?NaN:Number(x.value));out.textContent=a.every(x=>Number.isFinite(x)&&x>=0)?calc(a)||'Invalid inputs':'Enter valid nonnegative values'};sec.append(b,out);$('wf-tools').append(sec)});let sec=document.createElement('section');sec.className='card';sec.innerHTML='<h3>Chemo Cycle Calendar</h3><label>Cycle day 1 <input type="date" id="wf-date"></label><label>Protocol cycle length (days) <input type="number" id="wf-cycle" min="1"></label><label>Protocol treatment days (comma separated) <input id="wf-days" placeholder="1, 8, 15"></label><button class="btn primary" id="wf-calendar">Calculate dates</button><p id="wf-dates"></p>'; $('wf-tools').append(sec);$('wf-calendar').onclick=()=>{let d=val('wf-date'),n=num('wf-cycle'),days=val('wf-days').split(',').map(Number);if(!d||!Number.isInteger(n)||n<1||n>365||days.some(x=>!Number.isInteger(x)||x<1||x>n)){$('wf-dates').textContent='Enter valid protocol dates and days';return}let date=x=>{let t=new Date(d+'T12:00:00');t.setDate(t.getDate()+x);return t.toLocaleDateString()};$('wf-dates').textContent=days.map(x=>'D'+x+': '+date(x-1)).join(' | ')+' | Next cycle: '+date(n)};})();</script></body>
 </html>
