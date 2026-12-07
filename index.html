@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#102C46">
-<title>ONCO CALC V2.0 (Experimental) | Oncology &amp; Hematology Nursing Calculators</title>
+<title>ONCO CALC V2.0.1 (Experimental) | Oncology &amp; Hematology Nursing Calculators</title>
 <style>
 :root{
   --navy:#102C46;--blue:#245B82;--teal:#218A91;--soft:#EAF2F8;--white:#FFFFFF;--bg:#F4F7FA;
@@ -575,7 +575,7 @@ html[data-theme="dark"] table.res tr.hl td{color:#D6EAFB}
     <button class="icon-btn" id="backBtn" type="button" aria-label="Back" hidden><svg class="i"><use href="#i-back"/></svg></button>
     <a class="brand" href="#home" aria-label="ONCO CALC home">
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>
-      <span>ONCO CALC<small>V2.0 · EXPERIMENTAL</small></span>
+      <span>ONCO CALC<small>V2.0.1 · EXPERIMENTAL</small></span>
     </a>
     <span class="spacer"></span>
     <nav class="top-links" aria-label="Quick navigation (desktop)">
@@ -1564,13 +1564,13 @@ html[data-theme="dark"] table.res tr.hl td{color:#D6EAFB}
       <li id="ref-16"><i>Journal of the Advanced Practitioner in Oncology</i>. (2021). Table 8: CTCAE grading for infusion-related reactions, cytokine release syndrome, and anaphylaxis [Adapted from National Institutes of Health, 2017]. <i>12</i>(8), 810–832. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8631343/table/T8" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC8631343/table/T8</a><span class="used">CTCAE v5.0 infusion-related reaction grades 1–4.</span><span class="lim">Limitation: secondary source; article authors and title not captured; primary NCI document not opened.</span></li>
     </ol>
   </section>
-  <footer>ONCO CALC V2.0 (experimental) · Rituximab module (V13 content preserved) · Educational reference and calculation aid · Not hospital-approved · No patient data stored or transmitted</footer>
+  <footer>ONCO CALC V2.0.1 (experimental) · Rituximab module (V13 content preserved) · Educational reference and calculation aid · Not hospital-approved · No patient data stored or transmitted</footer>
 </div>
 
 <!-- ===================== 13 RITUXIMAB WORKSHEET LIBRARY (V2.0 EXPERIMENTAL) ===================== -->
 <div class="view" id="view-ws" data-view="ws">
   <section class="card" aria-labelledby="ws-title">
-    <div class="sec-head"><span class="ic"><svg class="i"><use href="#i-flow"/></svg></span><div><div class="eyebrow">13 · Rituximab · V2.0 experimental</div><h2 id="ws-title">Rituximab Worksheet Library</h2><p class="lede">Four printable infusion worksheets. Each one carries its own reference titration parameters. Adult and pediatric schedules are never interchanged.</p></div></div>
+    <div class="sec-head"><span class="ic"><svg class="i"><use href="#i-flow"/></svg></span><div><div class="eyebrow">13 · Rituximab · V2.0.1 experimental</div><h2 id="ws-title">Rituximab Worksheet Library</h2><p class="lede">Four printable infusion worksheets. Each one carries its own reference titration parameters. Adult and pediatric schedules are never interchanged.</p></div></div>
     <div class="ws-exp" role="note"><svg class="i"><use href="#i-alert"/></svg><span><b>EXPERIMENTAL MODULE · NOT CLINICALLY VALIDATED.</b> Not an approved order set or clinical document. The worksheet values are a structural reference, not proof of approval. A numerical match is not clinical approval.</span></div>
     <div class="lab" id="ws-pick-lab">Select worksheet</div>
     <div class="seg ws-pick" role="group" aria-labelledby="ws-pick-lab" id="ws-pick">
@@ -2524,7 +2524,7 @@ var WS = (function(){
     if (v === null || v === undefined) return NaN;
     var s = String(v).trim(); if (s === '') return NaN;
     if (!/^[+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(s)) return NaN;
-    return parseFloat(s);
+    var n = Number(s); return Number.isFinite(n) ? n : NaN;
   }
   function f(x, d){ if (!isFinite(x)) return '—'; var r = Number(x.toFixed(d === undefined ? 2 : d)); if (Math.abs(r) < Math.pow(10, -(d === undefined ? 2 : d)) / 2) r = 0; return String(r); }
   function hm(min){ if (!isFinite(min)) return '—'; var t = Math.round(min); return Math.floor(t / 60) + ' h ' + (t % 60 < 10 ? '0' : '') + (t % 60) + ' min'; }
@@ -2555,7 +2555,7 @@ var WS = (function(){
       else if (!(concIn > 0)) errors.push('Concentration must be a number greater than 0, or left blank to calculate it.');
       else if (Math.abs(concIn - concCalc) / concCalc > CONC_TOL){
         errors.push('Entered concentration ' + f(concIn, 3) + ' mg/mL does not match dose ÷ volume = ' + f(concCalc, 3) + ' mg/mL. Reconcile the preparation before calculating.');
-      } else { conc = concIn; concSource = 'entered (matches dose ÷ volume)'; }
+      } else { conc = concCalc; concSource = 'calculated (entered concentration cross-checked)'; }
       if (isFinite(conc) && (conc < CONC_MIN - EPS || conc > CONC_MAX + EPS))
         errors.push('Concentration ' + f(conc, 3) + ' mg/mL is outside the 1–4 mg/mL range used by this module. Schedule withheld: verify the preparation.');
     }
@@ -2566,7 +2566,7 @@ var WS = (function(){
     if (S.perKg) notes.push('Starting rate ' + f(start, 3) + ' mg/kg/hr × ' + f(wt, 2) + ' kg = ' + f(startMg, 2) + ' mg/hr; increase ' + f(inc, 3) + ' mg/kg/hr × ' + f(wt, 2) + ' kg = ' + f(incMg, 2) + ' mg/hr.');
     if (capGiven && startMg > cap + EPS){ notes.push('Starting rate limited to the entered maximum initial rate of ' + f(cap, 2) + ' mg/hr.'); startMg = cap; }
     if (S.perKg && !capGiven) notes.push('No maximum initial rate entered (none listed on this worksheet). Confirm against the authorized protocol.');
-    if (startMg > max + EPS){ warnings.push('Starting rate exceeds the maximum rate; the maximum rate (' + f(max, 2) + ' mg/hr) is used.'); startMg = max; }
+    if (!Number.isFinite(startMg) || !Number.isFinite(incMg) || startMg > max + EPS) return {ok:false, errors:['Starting rate exceeds the maximum or rate is not finite. Reconcile the authorized parameters.'], warnings:warnings, notes:notes, rows:[]};
 
     var rows = [], rem = vol, cum = 0, t = 0, rate = startMg, i = 0;
     while (rem > EPS && i < MAX_ROWS){
@@ -2580,6 +2580,7 @@ var WS = (function(){
       rate = Math.min(rate + incMg, max);
     }
     if (rem > EPS) return {ok:false, errors:['Schedule exceeds ' + MAX_ROWS + ' steps. Check the parameters.'], warnings:warnings, notes:notes, rows:[]};
+    if (!rows.length || !Number.isFinite(t) || !Number.isFinite(cum * conc) || Math.abs(cum * conc - dose) > Math.max(1e-8, dose * 1e-9)) return {ok:false, errors:['Schedule totals do not reconcile. Check inputs.'], warnings:warnings, notes:notes, rows:[]};
     var lastRow = rows[rows.length - 1];
     if (lastRow.partial) notes.push('Final step is partial: ' + f(lastRow.vtbi, 1) + ' mL over ' + f(lastRow.dur, 1) + ' min (bag empties before the next increase).');
     else if (lastRow.atMax && rows.length > 1) notes.push('Final step runs at the maximum rate until the bag is empty (' + f(lastRow.dur, 1) + ' min).');
@@ -2673,7 +2674,7 @@ var WS = (function(){
     if (state.live){ calculate(true); return; }
     state.res = null; $('ws-out').hidden = true;
   }
-  root.addEventListener('input', function(e){ if (e.target.matches('#ws-wt,#ws-dose,#ws-vol,#ws-p-start,#ws-p-inc,#ws-p-iv,#ws-p-max,#ws-p-cap,.ws-row input')) markStale(); });
+  root.addEventListener('input', function(e){ if (e.target.matches('#ws-wt,#ws-dose,#ws-vol,#ws-p-start,#ws-p-inc,#ws-p-iv,#ws-p-max,#ws-p-cap,#ws-pname')) $('ws-confirm').checked = false; if (e.target.matches('#ws-wt,#ws-dose,#ws-vol,#ws-p-start,#ws-p-inc,#ws-p-iv,#ws-p-max,#ws-p-cap,#ws-pname,.ws-row input')) markStale(); });
   root.addEventListener('change', function(e){ if (e.target.id === 'ws-confirm' || e.target.matches('.ws-row input[type=checkbox]')) markStale(); });
 
   function tableHTML(r){
@@ -2717,7 +2718,7 @@ var WS = (function(){
   function buildPrint(blank){
     var s = S[state.sheet], r = blank ? null : state.res, d = new Date();
     var K = function(k, val, always){ return '<td class="k">' + k + '</td><td>' + line(blank && !always ? '' : val) + '</td>'; };
-    var h = '<div class="hd"><div><b>ONCO CALC · RITUXIMAB WORKSHEET</b><span class="ws">' + esc(s.pop.toUpperCase() + ' | ' + s.inf.toUpperCase() + ' INFUSION') + '</span></div><div class="r">V2.0 experimental<br>' + (blank ? 'Blank worksheet' : 'Printed ' + esc(d.toLocaleString())) + '</div></div>';
+    var h = '<div class="hd"><div><b>ONCO CALC · RITUXIMAB WORKSHEET</b><span class="ws">' + esc(s.pop.toUpperCase() + ' | ' + s.inf.toUpperCase() + ' INFUSION') + '</span></div><div class="r">V2.0.1 experimental<br>' + (blank ? 'Blank worksheet' : 'Printed ' + esc(d.toLocaleString())) + '</div></div>';
     h += '<div class="exp">EXPERIMENTAL TEMPLATE · NOT AN APPROVED ORDER SET OR CLINICAL DOCUMENT · NOT CLINICALLY VALIDATED</div>';
     h += '<div class="top"><div><h4 style="margin-top:0">1 · Treatment &amp; preparation</h4><table class="keep"><tbody>';
     h += '<tr>' + K('Indication / regimen', v('ws-ind')) + K('Population', esc(s.pop), 1) + '</tr>';
